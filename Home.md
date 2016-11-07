@@ -1,6 +1,7 @@
 FAQ:
 
 Q: cp210x driver is autoloaded when the data logger is connected. How to remove that?
+
 A: list the device and unbind it:
 
     # ls /sys/bus/usb/drivers/cp210x/
