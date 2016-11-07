@@ -1,0 +1,12 @@
+FAQ:
+
+Q: cp210x driver is autoloaded when the data logger is connected. How to remove that?
+A: list the device and unbind it:
+
+    # ls /sys/bus/usb/drivers/cp210x/
+      1-1.2:1.0  bind  uevent  unbind
+    # echo -n "1-1.2:1.0" > /sys/bus/usb/drivers/cp210x/unbind
+      cp210x ttyUSB0: cp210x converter now disconnected from ttyUSB0
+      cp210x 1-1.2:1.0: device disconnected
+
+If the driver is a loadable kernel modeule, you may remove it using modprobe.
