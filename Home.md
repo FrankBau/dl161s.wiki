@@ -10,4 +10,6 @@ A: list the device and unbind it:
       cp210x ttyUSB0: cp210x converter now disconnected from ttyUSB0
       cp210x 1-1.2:1.0: device disconnected
 
-If the driver is a loadable kernel modeule, you may remove it using modprobe.
+If the driver is a loadable kernel module, you may remove it using modprobe:
+
+    sudo modprobe -r cp210x
