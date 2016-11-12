@@ -29,3 +29,12 @@ If the driver is a loadable kernel module, you may remove it using modprobe:
 
     sudo modprobe -r cp210x
 
+### Q: How to start a script when Linux is booting ?
+
+A: Depends on your system. Here is a solution for system v style inittab:
+
+Edit your script, make it executable and let `update-rc.d` do the rest:
+
+    # vi /etc/init.d/myscript.sh
+    # chmod +x /etc/init.d/myscript.sh
+    # update-rc.d myscript.sh defaults 100
