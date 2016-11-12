@@ -4,7 +4,7 @@ FAQ:
 
 A: yes, somehow: http://sigrok.org/wiki/Voltcraft_DL-161S
 
-### Q: cp210x driver is autoloaded when the data logger is connected. Can I use that ?
+### Q: The cp210x serial port driver is autoloaded when the data logger is connected. Can we use that?
 
 A: don't know. The driver installs a new serial port /dev/ttyUSB0, 
 But, when using it, I got an error (RasPi3 and Ubuntu 16.04 amd64):
