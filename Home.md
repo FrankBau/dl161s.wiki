@@ -41,5 +41,6 @@ Edit your script, make it executable and let `update-rc.d` do the rest:
 
 ### Q: How to adjust the time zone
 A: 
+
     unlink /etc/localtime
     ln -s /usr/share/zoneinfo/Europe/Paris /etc/localtime
