@@ -1,6 +1,10 @@
 FAQ:
 
-Q: cp210x driver is autoloaded when the data logger is connected. How to remove that?
+### Q: Is there a documentation of the DL-161S protocol
+
+A: yes: http://sigrok.org/wiki/Voltcraft_DL-161S
+
+### Q: cp210x driver is autoloaded when the data logger is connected. How to remove that?
 
 A: list the device and unbind it:
 
@@ -13,3 +17,4 @@ A: list the device and unbind it:
 If the driver is a loadable kernel module, you may remove it using modprobe:
 
     sudo modprobe -r cp210x
+
