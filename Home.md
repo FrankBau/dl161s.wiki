@@ -14,7 +14,7 @@ But, when using it, I got an error (on RasPi3 and Ubuntu 16.04 amd64):
 
 This seems to be a common issue. If you have a solution, pls. let me know.
 
-### How to remove the cp210x driver ?
+### Q: How to remove the cp210x driver ?
 
 A: list the device and unbind it:
 
