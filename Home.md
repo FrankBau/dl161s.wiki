@@ -29,6 +29,10 @@ If the driver is a loadable kernel module, you may remove it using modprobe:
 
     sudo modprobe -r cp210x
 
+### Q: How to permanently prevent cp210x driver from loading
+
+A: Create/edit file `/etc/modprobe.d/blacklist.conf` and add a line containing `cp210x`
+
 ### Q: How to start a script when Linux is booting ?
 
 A: Depends on your system. Here is a solution for system v style inittab:
