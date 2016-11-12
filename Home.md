@@ -38,3 +38,8 @@ Edit your script, make it executable and let `update-rc.d` do the rest:
     # vi /etc/init.d/myscript.sh
     # chmod +x /etc/init.d/myscript.sh
     # update-rc.d myscript.sh defaults 100
+
+### Q: How to adjust the time zone
+A: 
+    unlink /etc/localtime
+    ln -s /usr/share/zoneinfo/Europe/Paris /etc/localtime
