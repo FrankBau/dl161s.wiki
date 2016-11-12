@@ -7,7 +7,7 @@ A: yes, somehow: http://sigrok.org/wiki/Voltcraft_DL-161S
 ### Q: The cp210x serial port driver is autoloaded when the data logger is connected. Can we use that?
 
 A: don't know. The driver installs a new serial port /dev/ttyUSB0, 
-But, when using it, I got an error (RasPi3 and Ubuntu 16.04 amd64):
+But, when using it, I got an error (on RasPi3 and Ubuntu 16.04 amd64):
 
     root@raspberrypi3:~# stty -a -F /dev/ttyUSB0
     [ 1656.093597] cp210x ttyUSB0: cp210x_open - Unable to enable UART
