@@ -48,3 +48,8 @@ A:
 
     unlink /etc/localtime
     ln -s /usr/share/zoneinfo/Europe/Paris /etc/localtime
+
+### Q: what could I do to improve stability
+A:
+* use logrotate to keep more logs: http://kiros.co.uk/blog/controlling-log-files-on-the-raspberry-pi-using-logrotate/
+* enable watchdog
