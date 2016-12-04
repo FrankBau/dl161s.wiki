@@ -1,0 +1,12 @@
+build package after the image from a bitbake shell on build host
+
+    bitbake watchdog
+
+copy package to target 
+
+    scp .../build/tmp/deploy/ipk/*/*watchdog*.ipk root@192.168.2.107:/home/root
+
+and install it on target
+
+    opkg install watchdog_5.14-r0_cortexa7hf-neon-vfpv4.ipk
+
