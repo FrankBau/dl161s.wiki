@@ -10,3 +10,10 @@ and install it on target
 
     opkg install watchdog_5.14-r0_cortexa7hf-neon-vfpv4.ipk
 
+configuration
+
+    vi /etc/watchdog.conf 
+
+restart watvchdog with new conf:
+
+    /etc/init.d/watchdog.sh restart
