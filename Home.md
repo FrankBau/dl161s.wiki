@@ -52,4 +52,4 @@ A:
 ### Q: what could I do to improve stability
 A:
 * use [[logrotate]] to keep more logs:
-* enable hardware watchdog
+* enable hardware [[watchdog]]
