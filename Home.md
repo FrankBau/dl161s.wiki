@@ -1,12 +1,12 @@
 FAQ:
 
-### On what hardware does the software run?
+### Q: On what hardware does the software run?
 
 The software was build to run on RaspberryPi3 and similar boards like Embest MarS Board.
 Testing was done on a 64-bit Ubunutu 16.04 machine. 
 A yocto cross-development platform was used to build the linux distro for the target board
 
-### setting up a opkg package server for the board
+### Q: How to setup a package server for the target board
 
 http://www.jumpnowtek.com/yocto/Using-your-build-workstation-as-a-remote-package-repository.html
 
