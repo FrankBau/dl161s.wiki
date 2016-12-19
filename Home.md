@@ -70,14 +70,26 @@ Now, check the measurement data:
 Install it using
 
     sudo apt-get install lighttpd
+    sudo apt-get install php5
 
-Edit the conf file:
+Edit the lighttpd conf file:
 
     sudo vi /etc/lighttpd/lighttpd.conf
 
-Make sure that under `server.modules` the modules `mod_access` and `mod_fastcgi`are enabled (for file level access and PHP) and set the document root:
+Make sure that under `server.modules` the modules `mod_access` and `mod_fastcgi` are enabled (for file level access and PHP) and set the document root:
 
     server.document-root        = "/www/pages/"
+
+Enable or add a section corresponding to PHP:
+
+    fastcgi.server             = ( ".php" =>
+                               ( "localhost" =>
+                                 (
+                                   "socket" => "/tmp/php-fastcgi.socket",
+                                   "bin-path" => "/usr/bin/php-cgi"
+                                 )
+                               )
+                            )
 
 Save your edits and restart the webserver to make your changes effective:
 
