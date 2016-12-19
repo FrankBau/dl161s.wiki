@@ -40,7 +40,7 @@ Install dl161s in an existing recipe layer (or create a new layer for it)
     cd dl161s/src
     gcc -o dl161s dl161s.c -lusb
 
-# test run
+# test
 
 Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see [[FAQ]]).
 
@@ -58,4 +58,29 @@ The program will (hopefully) run forever. If it returns, an error occured. Check
 
 For a longer test, you may start dl161s as a background task:
 
-    sudo dl161s
+    sudo dl161s &
+
+Now, check the measurement data:
+
+    ls -l /www/pages/logs/
+
+# setting up webserver
+
+`lighttpd` with PHP support is used here, you may choose another webserver.
+Install it using
+
+    sudo apt-get install lighttpd
+
+Edit the conf file:
+
+    sudo vi /etc/lighttpd/lighttpd.conf
+
+Make sure that under `server.modules` the modules `mod_access` and `mod_fastcgi`are enabled (for file level access and PHP) and set the document root:
+
+    server.document-root        = "/www/pages/"
+
+Save your edits and restart the webserver to make your changes effective:
+
+    sudo /etc/init.d/lighttpd restart
+
+Now, it should be possible to see the files on the web. 
