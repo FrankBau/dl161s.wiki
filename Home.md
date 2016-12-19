@@ -67,10 +67,10 @@ Now, check the measurement data:
 # setting up webserver
 
 `lighttpd` with PHP support is used here, you may choose another webserver.
-Install it using
+Install it using:
 
     sudo apt-get install lighttpd
-    sudo apt-get install php5
+    sudo apt-get install php5 php5-fpm
 
 Edit the lighttpd conf file:
 
