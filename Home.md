@@ -9,7 +9,7 @@ see also:
 
 https://sigrok.org/wiki/Voltcraft_DL-160S
 
-# dependencies
+## source code dependencies
 
 written with libusb 0.1 API, therefore
 * libusb-1_0-devel
@@ -39,3 +39,23 @@ Install dl161s in an existing recipe layer (or create a new layer for it)
 
     cd dl161s/src
     gcc -o dl161s dl161s.c -lusb
+
+# test run
+
+Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see [[FAQ]]).
+
+`dl161s` writes the measurment data to a file in `/www/pages/logs`. Create that folder if it does not exist. 
+
+    sudo mkdir -p /www/pages/logs
+
+`dl161s` writes log messages to the syslog. Check /var/log/messages or /var/log/syslog etc.. for log messages.
+
+    sudo dl161s
+
+The program will (hopefully) run forever. If it returns, an error occured. Check syslog:
+
+    grep dl161s /var/log/syslog
+
+For a longer test, you may start dl161s as a background task:
+
+    sudo dl161s
