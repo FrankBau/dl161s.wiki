@@ -1,6 +1,4 @@
 # dl161s
-
-# dl-161s
 sound level data logger
 
 The protocol seems to be the same as described here:
