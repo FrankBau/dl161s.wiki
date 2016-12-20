@@ -63,3 +63,4 @@ A:
 A:
 * use [[logrotate]] to keep more logs:
 * enable hardware [[watchdog]]
+* Raspi3: mine had a bug spilling rsyslog, see https://www.raspberrypi.org/forums/viewtopic.php?f=63&t=134971#p898539
