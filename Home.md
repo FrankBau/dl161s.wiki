@@ -112,6 +112,8 @@ In principle, that service could be started automagically on system startup (`sy
 But this won't work because the data logger needs 5+ seconds to boot itself. Instead of using timers etc..,
 we simply add a `udev` rule that fires when the data logger becomes visible on USB bus:
 
+When configuring systemd, you may activate the [[watchdog]].
+
 ## writing a udev rule file
 
 A udev rule file determines what will happen, when a particular device is added/removed to7from the system.
