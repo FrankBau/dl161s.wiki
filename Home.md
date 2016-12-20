@@ -70,11 +70,16 @@ Now, check the measurement data:
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
-Remember to set the document root in the `lighttpd.conf` file:
+Edit the `lighttpd.conf` file:
 
     sudo vi /etc/lighttpd/lighttpd.conf
 
-        server.document-root        = "/www/pages/"
+and add/change the following lines. 
+
+    server.document-root        = "/www/pages/"
+    dir-listing.activate = "enable"
+    dir-listing.hide-dotfiles = "enable"
+    dir-listing.encoding = "utf-8"
 
 # start recording when the data logger is present
 
