@@ -1,5 +1,4 @@
-# dl161s
-sound level data logger
+# dl161s sound level data logger
 
 The protocol seems to be the same as described here:
 
@@ -73,4 +72,6 @@ Now, check the measurement data:
 
 Remember to set the document root in the `lighttpd.conf` file:
 
-    server.document-root        = "/www/pages/"
+    sudo vi /etc/lighttpd/lighttpd.conf
+
+        server.document-root        = "/www/pages/"
