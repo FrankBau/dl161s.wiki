@@ -1,4 +1,6 @@
-build package after the image from a bitbake shell on build host
+Note: if your system is using `systemd` you might want to use the systemd watchdog festure as described here: http://0pointer.de/blog/projects/watchdog.html
+
+Build package after the image from a bitbake shell on build host
 
     bitbake watchdog
 
