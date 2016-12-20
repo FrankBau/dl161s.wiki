@@ -106,6 +106,9 @@ with the following content:
     StartLimitInterval=1m
     StartLimitAction=reboot
 
+Short explanation: when that service is started, systemd will launch the dl161s program and watch it.
+If it dies, it will be automatically relaunched. If it dies more than 5 times within 1 minute, the system will be rebooted. For testing: kill it (killall dl161s) several times until reboot happens. 
+
 You can start/stop the service manually from a terminal for testing. 
 The daemon-reload line is only needed after changing the systemd files:
 
@@ -115,8 +118,8 @@ The daemon-reload line is only needed after changing the systemd files:
     sudo systemctl stop dl161s.service
 
 In principle, that service could be started automagically on system startup (`systemctl enable dl161s.service`).
-But this won't work because the data logger needs 5+ seconds to boot itself. Instead of using timers etc..,
-we simply add a `udev` rule that fires when the data logger becomes visible on USB bus:
+But this won't work here because the data logger needs 5+ seconds to boot itself. 
+Instead of using timers etc.., we simply add a `udev` rule that fires when the data logger becomes visible on USB bus:
 
 Note: when configuring systemd, you may activate the [[watchdog]].
 
