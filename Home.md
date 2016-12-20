@@ -64,12 +64,13 @@ Now, check the measurement data:
 
     ls -l /www/pages/logs/
 
-# setting up webserver
+# setting up a webserver
 
 
-`lighttpd` with PHP support are used, please see https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
+`lighttpd` with PHP support are used, please see 
+* https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
+* https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
 Remember to set the document root:
 
     server.document-root        = "/www/pages/"
-
