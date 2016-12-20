@@ -41,7 +41,7 @@ If the driver is a loadable kernel module, you may remove it using modprobe:
 
 A: Create  file `/etc/modprobe.d/blacklist_cp210x.conf` and add a line containing `cp210x`:
 
-    echo "blacklist cp210x" | sudo tee /etc/modprobe.d/blacklist_cp210x.conf
+    sudo echo "blacklist cp210x" > /etc/modprobe.d/blacklist_cp210x.conf
 
 ### Q: How to start a script when Linux is booting ?
 
