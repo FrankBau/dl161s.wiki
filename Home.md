@@ -149,5 +149,4 @@ You should see output like
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: send_calibration returns: 0
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: found stored calibration value: 0*0.1 dB
 
-
-
+You may also disconnect and reconnect the data logger and watch the service running.
