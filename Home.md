@@ -75,3 +75,54 @@ Remember to set the document root in the `lighttpd.conf` file:
     sudo vi /etc/lighttpd/lighttpd.conf
 
         server.document-root        = "/www/pages/"
+
+# start recording when the data logger is present
+
+Two techniques are combined:
+
+## setting up a dl161s service
+
+Create a new file:
+
+    sudo vi /etc/systemd/system/dl161s.service
+
+with the following content:
+
+    [Unit] Description=dl161s sound level recorder
+
+    [Service]
+    Type=simple
+    ExecStart=/usr/local/bin/dl161s
+
+    [Install]
+    WantedBy=multi-user.target
+
+You can start/stop the service manually from a terminal for testing:
+
+    sudo systemctl start dl161s.service
+    ...
+    sudo systemctl stop dl161s.service
+
+In principle, that service could be started automagically on system startup (systemctl enable dl161s.service).
+But this won't work because the data logger needs 5+ seconds to boot itself. Instead of using timers etc..,
+we simply add a udev rule the fires when the data logger becomes visible on USB bus;
+
+## writing a udev rule file
+
+The udev rule file determines what will happen, when a particular device is added /removed.
+
+Create the following rule file.
+
+    sudo vi /etc/udev/rules.d/90-local.rules
+
+with one line of content (adjust the id's according to `lsusb` output)
+
+  ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea61", RUN+="/bin/systemctl start dl161s.service"
+
+and activate the new rule with:
+
+    sudo udevadm control --reload-rules
+
+Reboot and check that dl161s is started
+
+    sudo systemctl status dl161s.service
