@@ -93,17 +93,23 @@ Create a new file:
 
 with the following content:
 
-    [Unit] Description=dl161s sound level recorder
+    [Unit]
+    Description=dl161s sound level recorder
 
     [Service]
     Type=simple
+    User=root
     ExecStart=/usr/local/bin/dl161s
+    Restart=always
+    RestartSec=5
+    StartLimitBurst=5
+    StartLimitInterval=1m
+    StartLimitAction=reboot
 
-    [Install]
-    WantedBy=multi-user.target
+You can start/stop the service manually from a terminal for testing. 
+The daemon-reload line is only needed after changing the systemd files:
 
-You can start/stop the service manually from a terminal for testing:
-
+    sudo systemctl daemon-reload
     sudo systemctl start dl161s.service
     ...
     sudo systemctl stop dl161s.service
@@ -112,7 +118,7 @@ In principle, that service could be started automagically on system startup (`sy
 But this won't work because the data logger needs 5+ seconds to boot itself. Instead of using timers etc..,
 we simply add a `udev` rule that fires when the data logger becomes visible on USB bus:
 
-When configuring systemd, you may activate the [[watchdog]].
+Note: when configuring systemd, you may activate the [[watchdog]].
 
 ## writing a udev rule file
 
