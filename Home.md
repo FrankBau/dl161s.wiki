@@ -71,6 +71,6 @@ Now, check the measurement data:
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
-Remember to set the document root:
+Remember to set the document root in the `lighttpd.conf` file:
 
     server.document-root        = "/www/pages/"
