@@ -103,13 +103,13 @@ You can start/stop the service manually from a terminal for testing:
     ...
     sudo systemctl stop dl161s.service
 
-In principle, that service could be started automagically on system startup (systemctl enable dl161s.service).
+In principle, that service could be started automagically on system startup (`systemctl enable dl161s.service`).
 But this won't work because the data logger needs 5+ seconds to boot itself. Instead of using timers etc..,
-we simply add a udev rule the fires when the data logger becomes visible on USB bus;
+we simply add a `udev` rule that fires when the data logger becomes visible on USB bus:
 
 ## writing a udev rule file
 
-The udev rule file determines what will happen, when a particular device is added /removed.
+A udev rule file determines what will happen, when a particular device is added/removed to7from the system.
 
 Create the following rule file.
 
@@ -126,3 +126,22 @@ and activate the new rule with:
 Reboot and check that dl161s is started
 
     sudo systemctl status dl161s.service
+
+You should see output like
+
+    pi@FrankBerry3:~ $ sudo systemctl status dl161s.service
+    ● dl161s.service - dl161s sound level recorder
+       Loaded: loaded (/etc/systemd/system/dl161s.service; disabled)
+       Active: active (running) since Tue 2016-12-20 14:26:24 CET; 37s ago
+     Main PID: 589 (dl161s)
+       CGroup: /system.slice/dl161s.service
+               └─589 /usr/local/bin/dl161s
+    
+    Dec 20 14:26:24 FrankBerry3 systemd[1]: Started dl161s sound level recorder.
+    Dec 20 14:26:24 FrankBerry3 dl161s[589]: started
+    Dec 20 14:26:29 FrankBerry3 dl161s[589]: send_calibration(0)
+    Dec 20 14:26:29 FrankBerry3 dl161s[589]: send_calibration returns: 0
+    Dec 20 14:26:29 FrankBerry3 dl161s[589]: found stored calibration value: 0*0.1 dB
+
+
+
