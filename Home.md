@@ -120,9 +120,10 @@ Create the following rule file.
 
     sudo vi /etc/udev/rules.d/90-local.rules
 
-with one line of content (adjust the id's according to `lsusb` output)
+with content (adjust the id's according to `lsusb` output)
 
-  ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea61", RUN+="/bin/systemctl start dl161s.service"
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea61", RUN+="/bin/systemctl start dl161s.service"
+ACTION=="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="10c4", ATTR{idProduct}=="ea61", RUN+="/bin/systemctl stop dl161s.service"
 
 and activate the new rule with:
 
