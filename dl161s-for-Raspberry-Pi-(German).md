@@ -38,13 +38,15 @@ Der Prompt ($) wird nicht mit eingegeben:
 	$ gcc -o dl161s dl161s.c -lusb
 	$ sudo mv dl161s /usr/local/bin
 
-## Test 1 (Sound level data logger nicht angeschlossen):
+## Test 1 
+
+Sound level data logger noch nicht anschließen:
 
 	$ sudo dl161s
 
 Nach rund 5 Sekunden beeendet sich das Programm wieder.
 
-check log:
+Log checken:
 
 	$ tail /var/log/syslog 
 
@@ -59,7 +61,9 @@ siehe https://github.com/FrankBau/dl161s/wiki/FAQ
 
 	$ echo "blacklist cp210x" | sudo tee /etc/modprobe.d/blacklist_cp210x.conf
 
-## Test 2 (Sound level data logger angeschlossen):
+## Test 2 
+
+Sound level data logger angeschlossen:
 
 ### Verzeichnis für Logging Daten erstellen:
 
