@@ -24,15 +24,12 @@ LinuxPC$ ssh pi@192.168.2.107
 Ab jetzt alles in dieser shell auf dem Raspi. 
 Der Prompt ($) wird nicht mit eingegeben:
 
-System aktualisieren
---------------------
+## System aktualisieren
 
 	$ sudo apt-get update
 	$ sudo apt-get upgrade
 
-
-Sound Level Datalogger Auslesesoftware bauen und installieren
--------------------------------------------------------------
+## Sound Level Datalogger Auslesesoftware bauen und installieren
 
 	$ sudo apt-get install git
 	$ sudo apt-get install libusb-dev
@@ -41,15 +38,13 @@ Sound Level Datalogger Auslesesoftware bauen und installieren
 	$ gcc -o dl161s dl161s.c -lusb
 	$ sudo mv dl161s /usr/local/bin
 
-Test 1 (Sound level data logger nicht angeschlossen):
------------------------------------------------------
+## Test 1 (Sound level data logger nicht angeschlossen):
 
 	$ sudo dl161s
 
 Nach rund 5 Sekunden beeendet sich das Programm wieder.
 
 check log:
-----------
 
 	$ tail /var/log/syslog 
 
@@ -59,18 +54,14 @@ Es erscheint eine Ausgabe, das die Hardware nicht gefunden wurde:
 	Dec 23 15:19:12 raspberrypi dl161s: device 10c4:ea61 not found
 	Dec 23 15:19:12 raspberrypi dl161s: open_vid_pid failed, exit
 
-Automatisches Laden eines falschen Treibers für den Datenlogger abschalten:
----------------------------------------------------------------------------
+## Automatisches Laden eines falschen Treibers für den Datenlogger abschalten:
 siehe https://github.com/FrankBau/dl161s/wiki/FAQ
 
 	$ echo "blacklist cp210x" | sudo tee /etc/modprobe.d/blacklist_cp210x.conf
 
+## Test 2 (Sound level data logger angeschlossen):
 
-Test 2 (Sound level data logger angeschlossen):
------------------------------------------------
-
-Verzeichnis für Logging Daten erstellen:
-----------------------------------------
+### Verzeichnis für Logging Daten erstellen:
 
 	$ sudo mkdir -p /var/www/html/logs/
 
@@ -101,18 +92,14 @@ Der Dateiname richtet sich nach dem aktuellen Datum:
 	...
 	2016-12-23 15:26:47;       35.7
 
-Test2 beenden (Aufzeichnungsprogramm abbrechen):
-------------------------------------------------
+## Test2 beenden (Aufzeichnungsprogramm abbrechen):
 
 	$ sudo killall dl161s
 
-
-Webserver installieren und einrichten
-------------------------------------
+## Webserver installieren und einrichten
 
 	$ sudo apt-get install lighttpd
 	$ sudo apt-get install php5-common php5-cgi php5
-
 
 	sudo nano /etc/lighttpd/lighttpd.conf
 
@@ -133,8 +120,7 @@ Hängt man hinten /logs an (http://192.168.2.107/logs/),
 erscheint ein Verzeichnislisting mit den Messadaten,
 die heruntergeladen werden kann.
 
-Web GUI einrichten
-------------------
+## Web GUI einrichten
 
 	$ sudo cp /home/pi/dl161s/dl161s/wwwpages/* /var/www/html/
 	$ sudo lighty-enable-mod fastcgi-php
@@ -146,8 +132,7 @@ zoombare Diagramm der Messwerte. Webseite fertig!
 
 ab hier wieder auf dem Raspi:
 
-Service einrichten (Vorbereitung eines automatischen Programmstarts):
----------------------------------------------------------------------
+## Service einrichten (Vorbereitung eines automatischen Programmstarts):
 
 Falls das Messprogramm noch läuft, 
 muss es jetzt abgebrochen werden:
@@ -188,9 +173,7 @@ ob der Service läuft, zeigt das folgende Kommando an:
 
 	$ sudo systemctl status dl161s.service
 
-
-Automatischer Programmstart
----------------------------
+## Automatischer Programmstart
 
 Service automatisch starten, wenn der Datenlogger eingesteckt ist 
 und automatisch beenden, wenn der Datenlogger entfernt wird:
@@ -233,8 +216,7 @@ der Daten in 4096 großen Blöcken. Daher fehlen die neuesten Messungen
 
 Jeden Tag um Mitternacht wird die Aufzeichnung in einer neuen Datei fortgesetzt.
 
-Watchdog aktivieren
--------------------
+## Watchdog aktivieren
 
 Datei öffnen:
 
@@ -260,3 +242,8 @@ Kontrollieren, ob `logrotate` aktiv ist, damit mehrere Generationen von logs auf
 und ggf. anpassen:
 
 	$ sudo vi /etc/logrotate.d/rsyslog
+
+## weitere Ideen
+
+* php Infoseite mit uptime, CPU Temperatur usw: 
+  https://gist.githubusercontent.com/jvhaarst/4388108/raw/3aaa0a32d06103f0705ff1bc72a05f3b68e5e6ac/gistfile1.php
