@@ -239,6 +239,8 @@ Systemd muss jetzt den Hardware Watchdog regelmäig beruhigen, ansonsten reboote
 Systemd kontrolliert auch ständig, ob dl161s noch läuft (wenn es laufen soll) und
 startet das Progtramm ggf. neu.
 
+## Logrotate
+
 Kontrollieren, ob `logrotate` aktiv ist, damit mehrere Generationen von logs aufghoben werden:
 
 	$  ls -l /var/log/syslog*
