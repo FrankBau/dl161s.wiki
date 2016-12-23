@@ -3,6 +3,10 @@ einmalig über HDMI Monitor und USB Maus+Tastatur:
 Preferences > Raspi Configuration > Interfaces > SSH enable
 (Bei der Gelegenheit evtl. dort gleich deutsche Tastatur... einstellen)
 
+Evtl. ist noch der Raspi Jessie Bug "rsyslogd flutet Log Datei mit 
+sinnlosen Meldungen" present, dann fixen:
+https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=122601
+
 IP Adresse des Raspi ermitteln:
 in shell aufrufen:
 
@@ -249,3 +253,10 @@ Systemd muss jetzt den Hardware Watchdog regelmäig beruhigen, ansonsten reboote
 Systemd kontrolliert auch ständig, ob dl161s noch läuft (wenn es laufen soll) und
 startet das Progtramm ggf. neu.
 
+Kontrollieren, ob `logrotate` aktiv ist, damit mehrere Generationen von logs aufghoben werden:
+
+	$  ls -l /var/log/syslog*
+
+und ggf. anpassen:
+
+	$ sudo vi /etc/logrotate.d/rsyslog
