@@ -16,6 +16,6 @@ configuration
 
     vi /etc/watchdog.conf 
 
-restart watvchdog with new conf:
+restart watchdog with new conf:
 
     /etc/init.d/watchdog.sh restart
