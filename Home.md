@@ -125,7 +125,7 @@ Note: when configuring systemd, you may activate the [[watchdog]].
 
 ## writing a udev rule file
 
-A udev rule file determines what will happen, when a particular device is added/removed to7from the system.
+A udev rule file determines what will happen, when a particular device is added/removed to/from the system.
 
 Create the following rule file.
 
