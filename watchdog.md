@@ -1,5 +1,3 @@
-Note: if your system is using `systemd` you might want to use the systemd watchdog festure as described here: http://0pointer.de/blog/projects/watchdog.html instead of the watchdog described here.
-
 Build package after the image from a bitbake shell on build host
 
     bitbake watchdog
@@ -19,3 +17,7 @@ configuration
 restart watchdog with new conf:
 
     /etc/init.d/watchdog.sh restart
+
+## systemd
+
+Note: if your system is using systemd you should use the systemd watchdog feature as described here: http://0pointer.de/blog/projects/watchdog.html 
