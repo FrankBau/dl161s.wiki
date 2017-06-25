@@ -11,7 +11,7 @@ and install on target
 
 logrotate will configure itself to run daily, check with:
 
-    more /etc/cron.daily/
+    more /etc/cron.daily/logrotate 
     vi /etc/logrotate.conf
 
 ## further reading
