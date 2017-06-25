@@ -7,12 +7,12 @@ copy to target board
 
 and install on target
 
-    root@raspberrypi3:~# opkg install logrotate_3.9.1-r0_cortexa7hf-neon-vfpv4.ipk
+    root@raspberrypi3:~# opkg install logrotate
 
 logrotate will configure itself to run daily, check with:
 
-    more /etc/cron.daily/logrotate 
-    vi /etc/logrotate.conf
+    root@raspberrypi3:~# more /etc/cron.daily/logrotate 
+    root@raspberrypi3:~# vi /etc/logrotate.conf
 
 ## further reading
 
