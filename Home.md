@@ -10,7 +10,7 @@ https://sigrok.org/wiki/Voltcraft_DL-160S
 
 ## source code dependencies
 
-written with libusb 0.1 API, therefore `libusb-1_0-devel` and `libusb-compat-devel` must be installed.
+written with [libusb](https://github.com/libusb/libusb) 0.1 API, therefore some libraries and header files must be installed.
 This can be achieved by:
 
     sudo apt-get install libusb-dev
@@ -45,7 +45,7 @@ Install dl161s in an existing recipe layer (or create a new layer for it)
 
 Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see [[FAQ]]).
 
-`dl161s` writes the measurment data to a file in `/www/pages/logs`. Create that folder if it does not exist. 
+`dl161s` writes the measurement data to a file in `/www/pages/logs`. Create that folder if it does not exist. 
 
     sudo mkdir -p /www/pages/logs
 
