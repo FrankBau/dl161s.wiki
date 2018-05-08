@@ -10,12 +10,14 @@ https://sigrok.org/wiki/Voltcraft_DL-160S
 
 ## source code dependencies
 
-written with libusb 0.1 API, therefore
-* libusb-1_0-devel
-* libusb-compat-devel
-need to be installed, e.g.
+written with libusb 0.1 API, therefore `libusb-1_0-devel` and `libusb-compat-devel` must be installed.
+This can be achieved by:
 
     sudo apt-get install libusb-dev
+
+# get the sources 
+
+    git clone https://github.com/FrankBau/dl161s.git
 
 # how to build
 
@@ -36,7 +38,7 @@ Install dl161s in an existing recipe layer (or create a new layer for it)
 
 ## poor man's native build
 
-    cd dl161s/src
+    cd dl161s/dl161s/src
     gcc -o dl161s dl161s.c -lusb
 
 # test
