@@ -163,3 +163,12 @@ You should see output like
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: found stored calibration value: 0*0.1 dB
 
 You may also disconnect and reconnect the data logger and watch the service running.
+
+note: For an USB cam on a similair system; i had to write the rule like this:
+
+```
+ACTION=="add", SUBSYSTEM=="usb", ENV{ID_MODEL}=="mvBlueFOX3-1013C", RUN+="/usr/bin/touch /home/nvidia/added"
+ACTION=="remove", SUBSYSTEM=="usb", ENV{ID_MODEL}=="mvBlueFOX3-1013C", RUN+="/usr/bin/touch /home/nvidia/removed"
+```
+
+see https://unix.stackexchange.com/questions/178341/udev-rule-action-add-is-working-but-action-remove-isnt-working
