@@ -82,10 +82,10 @@ Note: on yocto rocko (Nov. 2018) the config file is to be found here:
 
 and add/change the following lines. 
 
-    server.document-root        = "/www/pages/"
-    dir-listing.activate = "enable"
+    server.document-root      = "/www/pages/"
+    dir-listing.activate      = "enable"
     dir-listing.hide-dotfiles = "enable"
-    dir-listing.encoding = "utf-8"
+    dir-listing.encoding      = "utf-8"
 
 # start recording when the data logger is present
 
