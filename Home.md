@@ -76,6 +76,10 @@ Edit the `lighttpd.conf` file:
 
     sudo vi /etc/lighttpd/lighttpd.conf
 
+Note: on yocto rocko (Nov. 2018) the config file is to be found here:
+
+    sudo vi /etc/lighttpd.conf
+
 and add/change the following lines. 
 
     server.document-root        = "/www/pages/"
