@@ -67,7 +67,8 @@ Now, check the measurement data:
 
 # setting up a webserver
 
-`lighttpd` with PHP support are used, please see 
+`lighttpd` with PHP support is used, please see
+* https://redmine.lighttpd.net/projects/lighttpd/wiki 
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
