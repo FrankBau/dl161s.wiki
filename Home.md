@@ -103,13 +103,17 @@ fastcgi.server = ( ".php" => ((
 
 lighttpd should run automatically on boot. Check with `ps aux | grep lighttpd`
 
-From the host PC, when entering the target IP address like **`http://192.168.2.110`** in a web browser, the browser should render the content of file `/www/pages/index.html` which reads: **It works!**
+From the host PC, when entering the target IP address like **`http://raspberrypi3.local/`** in a web browser, the browser should render the content of file `/www/pages/index.html` which reads: 
+
+    **It works!**
 
 If you add a file `/www/pages/phpinfo.php` with the content 
 
     <?php phpinfo(); ?>
 
-The web browser should display detailed infos about the php installation when rendering **`http://192.168.2.110/phpinfo.php`**
+The web browser should display detailed infos about the php installation when rendering **`http://raspberrypi3.local/phpinfo.php`** 
+
+You might need to replace the IP address with the IP address of your raspi.
 
 # start recording when the data logger is present
 
