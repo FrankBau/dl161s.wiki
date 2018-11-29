@@ -67,12 +67,11 @@ Now, check the measurement data:
 
 # setting up a webserver
 
-
 `lighttpd` with PHP support are used, please see 
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
-Edit the `lighttpd.conf` file:
+## Edit the `lighttpd.conf` file:
 
     sudo vi /etc/lighttpd/lighttpd.conf
 
@@ -87,7 +86,30 @@ and check/add/change the following lines.
     dir-listing.hide-dotfiles = "enable"
     dir-listing.encoding      = "utf-8"
 
-The last three lines are used for showing files&folders in the web browser.
+The last three lines are used for showing file&folder listings in the web browser.
+
+Check that the module "mod_fastcgi" is in the list of enabled modules and
+
+Add lines for .php handling:
+
+```
+fastcgi.server = ( ".php" => (( 
+                    "bin-path" => "/usr/bin/php-cgi",
+                    "socket" => "/tmp/php.sock" 
+                )))
+```
+
+## test webserver and php
+
+lighttpd should run automatically on boot. Check with `ps aux | grep lighttpd`
+
+From the host PC, when entering the target IP address like **`http://192.168.2.110`** in a web browser, the browser should render the content of file `/www/pages/index.html` which reads: **It works!**
+
+If you add a file `/www/pages/phpinfo.php` with the content 
+
+    <?php phpinfo(); ?>
+
+The web browser should display detailed infos about the php installation when rendering **`http://192.168.2.110/phpinfo.php`**
 
 # start recording when the data logger is present
 
@@ -170,7 +192,7 @@ You should see output like
 
 You may also disconnect and reconnect the data logger and watch the service running.
 
-note: For an USB cam on a similair system; i had to write the rule like this:
+note: For an USB cam on a similar system; i had to write the rule like this:
 
 ```
 ACTION=="add", SUBSYSTEM=="usb", ENV{ID_MODEL}=="mvBlueFOX3-1013C", RUN+="/usr/bin/touch /home/nvidia/added"
