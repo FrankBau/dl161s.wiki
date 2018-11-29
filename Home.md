@@ -81,7 +81,7 @@ Copyright (c) 1997-2017 The PHP Group
 Zend Engine v3.1.0, Copyright (c) 1998-2017 Zend Technologies
 ```
 
-If not, find the package on the build host like `tmp/deploy/ipk/cortexa7hf-neon-vfpv4/php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk`, copy it to the raspi (using scp or [[https://github.com/FrankBau/raspi-repo-manifest/wiki/Samba]]) and install it on the raspi:
+If not, find the package on the build host like `tmp/deploy/ipk/cortexa7hf-neon-vfpv4/php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk`, copy it to the raspi (using scp or [Samba](https://github.com/FrankBau/raspi-repo-manifest/wiki/Samba)) and install it on the raspi:
 
     root@raspberrypi3:~# opkg install php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk
 
