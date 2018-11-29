@@ -72,6 +72,19 @@ Now, check the measurement data:
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
+## check that php-cgi is installed
+
+```
+root@raspberrypi3:~# php-cgi --version
+PHP 7.1.9 (cgi-fcgi) (built: Oct 14 2018 17:34:15)
+Copyright (c) 1997-2017 The PHP Group
+Zend Engine v3.1.0, Copyright (c) 1998-2017 Zend Technologies
+```
+
+If not, find the package on the build host like `tmp/deploy/ipk/cortexa7hf-neon-vfpv4/php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk`, copy it to the raspi (using scp or [[samba]]) and install it on the raspi:
+
+    root@raspberrypi3:~# opkg install php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk
+
 ## Edit the `lighttpd.conf` file:
 
     sudo vi /etc/lighttpd/lighttpd.conf
@@ -91,7 +104,7 @@ The last three lines are used for showing file&folder listings in the web browse
 
 Check that the module "mod_fastcgi" is in the list of enabled modules and
 
-Add lines for .php handling:
+add lines for .php handling:
 
 ```
 fastcgi.server = ( ".php" => (( 
