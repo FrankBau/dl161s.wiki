@@ -158,6 +158,10 @@ Two techniques are combined:
 
 ## setting up a dl161s service
 
+Copy (install) the binary program to its final destination:
+
+    sudo cp dl161s /usr/local/bin/
+
 Create a new file:
 
     sudo vi /etc/systemd/system/dl161s.service
@@ -169,7 +173,8 @@ with the following content:
 
     [Service]
     Type=simple
-    User=root
+    User=www-data
+    Group=wwww-data
     ExecStart=/usr/local/bin/dl161s
     Restart=always
     RestartSec=5
