@@ -42,25 +42,30 @@ Install dl161s in an existing recipe layer (or create a new layer for it)
 
     bitbake dl161s
 
-# test
+# test the `dl161s` program
 
-Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see [[FAQ]]).
+Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see also [[FAQ]]):
 
-`dl161s` writes the measurement data to a file in `/www/pages/logs`. Create that folder if it does not exist:
+    sudo modprobe -r cp210x
+    echo "blacklist cp210x" | sudo tee /etc/modprobe.d/blacklist_cp210x.conf
 
-    sudo mkdir -p /www/pages/logs
+`dl161s` will write the measurement data to a file in `/var/www/html/logs/`. Create that folder if it does not exist:
 
-`dl161s` writes log messages to the syslog. Check /var/log/messages or /var/log/syslog etc.. for log messages.
+    sudo mkdir -p /var/www/html/logs/
 
-    sudo dl161s
+start the program manually from the build folder for testing:   
+
+    sudo ./dl161s
+
+`dl161s` will write log messages to the syslog. Check /var/log/messages (or /var/log/syslog etc.) for log messages.
 
 The program will (hopefully) run forever. If it returns, an error occured. Check syslog:
 
-    grep dl161s /var/log/syslog
+    tail /var/log/messages
 
 For a longer test, you may start dl161s as a background task:
 
-    sudo dl161s &
+    sudo ./dl161s &
 
 Now, check the measurement data:
 
