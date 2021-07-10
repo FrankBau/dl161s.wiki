@@ -218,7 +218,7 @@ and activate the new rule with:
 
 Reboot and check that dl161s is started
 
-    sudo systemctl status dl161s.service
+    systemctl status dl161s.service
 
 You should see output like
 
@@ -235,6 +235,18 @@ You should see output like
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: send_calibration(0)
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: send_calibration returns: 0
     Dec 20 14:26:29 FrankBerry3 dl161s[589]: found stored calibration value: 0*0.1 dB
+
+or use 
+
+    journalctl -u dl161s.service
+
+to get more information.
+
+Use
+
+    sudo udevadm control --log-priority=info
+    
+to log what/when rules have fired.
 
 You may also disconnect and reconnect the data logger and watch the service running.
 
