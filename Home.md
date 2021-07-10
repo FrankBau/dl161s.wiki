@@ -78,18 +78,22 @@ Now, check the measurement data:
 * https://raspberry.tips/raspberrypi-tutorials/raspberry-pi-als-webserver-teil-1/
 * https://www.howtoforge.com/tutorial/install-lighttpd-with-php-fpm-and-mysql-on-debian/
 
+## install lighttpd
+
+    sudo apt install lighttpd
+    sudo apt install php7.3-fpm php7.3-mbstring php7.3-mysql php7.3-curl php7.3-gd php7.3-curl php7.3-zip php7.3-xml php7.3-cgi
+    sudo lighttpd-enable-mod fastcgi
+    sudo lighttpd-enable-mod fastcgi-php
+
 ## check that php-cgi is installed
 
 ```
 root@raspberrypi3:~# php-cgi --version
-PHP 7.1.9 (cgi-fcgi) (built: Oct 14 2018 17:34:15)
-Copyright (c) 1997-2017 The PHP Group
-Zend Engine v3.1.0, Copyright (c) 1998-2017 Zend Technologies
+PHP 7.3.29-1~deb10u1 (cgi-fcgi) (built: Jul  2 2021 04:04:33)
+Copyright (c) 1997-2018 The PHP Group
+Zend Engine v3.3.29, Copyright (c) 1998-2018 Zend Technologies
+    with Zend OPcache v7.3.29-1~deb10u1, Copyright (c) 1999-2018, by Zend Technologies
 ```
-
-If not, find the package on the build host like `tmp/deploy/ipk/cortexa7hf-neon-vfpv4/php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk`, copy it to the raspi (using scp or [Samba](https://github.com/FrankBau/raspi-repo-manifest/wiki/Samba)) and install it on the raspi:
-
-    root@raspberrypi3:~# opkg install php-cgi_7.1.9-r0_cortexa7hf-neon-vfpv4.ipk
 
 ## Edit the `lighttpd.conf` file:
 
@@ -101,7 +105,6 @@ Note: on yocto rocko (Nov. 2018) the config file is to be found here:
 
 and check/add/change the following lines. 
 
-    server.document-root      = "/www/pages/"
     dir-listing.activate      = "enable"
     dir-listing.hide-dotfiles = "enable"
     dir-listing.encoding      = "utf-8"
@@ -110,7 +113,7 @@ The last three lines are used for showing file&folder listings in the web browse
 
 Check that the module "mod_fastcgi" is in the list of enabled modules and
 
-add lines for .php handling:
+check/add lines for .php handling in file `/etc/lighttpd/conf-enabled/15-fastcgi-php.conf`
 
 ```
 fastcgi.server = ( ".php" => (( 
@@ -121,9 +124,13 @@ fastcgi.server = ( ".php" => ((
 
 ## test webserver and php
 
+After all changes, restart lighttpd:
+
+    sudo service lighttpd force-reload
+
 lighttpd should run automatically on boot. Check with `ps aux | grep lighttpd`
 
-From the host PC, when entering the target IP address like http://raspberrypi3.local/ in a web browser, the browser should render the content of file `/www/pages/index.html` which reads: 
+From the host PC, when entering the target IP address like http://raspberrypi.local/ in a web browser, the browser should render the content of file `/www/pages/index.html` which reads: 
 
     **It works!**
 
@@ -135,7 +142,8 @@ The web browser should display detailed infos about the php installation when re
 
 You might need to replace the IP address with the IP address of your raspi.
 
-# start recording when the data logger is present
+
+# start automatic recording when the data logger hardware is connected
 
 Two techniques are combined:
 
