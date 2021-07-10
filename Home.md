@@ -263,6 +263,8 @@ see https://unix.stackexchange.com/questions/178341/udev-rule-action-add-is-work
 
 # outlook
 
+* protect website access by .htaccess htpasswd etc..
+* add [Linux Dash](https://github.com/afaqurk/linux-dash) for remote monitoring
 * monitor (using `iotop`) or minimize disk activities using a read-only filesystem 
 * use the watchdog
 * optimize low-power settings
