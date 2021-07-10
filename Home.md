@@ -142,6 +142,15 @@ The web browser should display detailed infos about the php installation when re
 
 You might need to replace the IP address with the IP address of your raspi.
 
+## copy the data logger `index.html` file to the target folder
+
+    sudo cp ../wwwpages/index.php  /var/www/html/
+
+it needs also a current 1.x version of `dygraph-combined.js` which is found at https://dygraphs.com/download.html
+
+    curl https://dygraphs.com/1.1.1/dygraph-combined.js > dygraph-combined.js
+    sudo mv dygraph-combined.js /var/www/html/
+
 
 # start automatic recording when the data logger hardware is connected
 
