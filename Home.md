@@ -18,34 +18,35 @@ This can be achieved by:
 # get the sources 
 
     git clone https://github.com/FrankBau/dl161s.git
+    cd dl161s
 
-# how to build
+# build the binary
 
-## cross-compile with bitbake (Yocto) 
-Install dl161s in an existing recipe layer (or create a new layer for it)
+## either: poor man's native build
 
-    bitbake dl161s
+    cd dl161s/dl161s/src
+    gcc -o dl161s dl161s.c -lusb
 
-## native compile on the target (using autotools)
+## or: native compile on the target (using autotools)
 
-(`sudo apt-get install autoconf` needed)
-
+    sudo apt-get install autoconf
     cd dl161s
     ./autogen.sh 
     ./configure 
     make
     sudo make install
 
-## poor man's native build
 
-    cd dl161s/dl161s/src
-    gcc -o dl161s dl161s.c -lusb
+## or: cross-compile with bitbake (Yocto) 
+Install dl161s in an existing recipe layer (or create a new layer for it)
+
+    bitbake dl161s
 
 # test
 
 Insert the datalogger and make sure, that the `cp210x` kernel module does not get loaded (see [[FAQ]]).
 
-`dl161s` writes the measurement data to a file in `/www/pages/logs`. Create that folder if it does not exist. 
+`dl161s` writes the measurement data to a file in `/www/pages/logs`. Create that folder if it does not exist:
 
     sudo mkdir -p /www/pages/logs
 
