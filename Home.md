@@ -260,3 +260,9 @@ ACTION=="remove", SUBSYSTEM=="usb", ENV{ID_MODEL}=="mvBlueFOX3-1013C", RUN+="/us
 ```
 
 see https://unix.stackexchange.com/questions/178341/udev-rule-action-add-is-working-but-action-remove-isnt-working
+
+# outlook
+
+* monitor (using `iotop`) or minimize disk activities using a read-only filesystem 
+* use the watchdog
+* optimize low-power settings
