@@ -264,7 +264,7 @@ see https://unix.stackexchange.com/questions/178341/udev-rule-action-add-is-work
 # FAQ
 
 * Q: How can I change the diagram appearance on the web site? A: Edit /var/www/html/index.php (sudo required). See https://dygraphs.com/options.html
-* Q: How can I configure the mike settings like alarm level, dbA, slow/fast etc..? A: Edit the C source code dl161s.c, re-build (compile&link) and re-install the executable to `/usr/local/bin/`.
+* Q: How can I configure the mike settings like alarm level, dbA, slow/fast etc..? A: Edit the C source code `dl161s.c`, re-build (compile&link) and re-install the executable to `/usr/local/bin/`.
 
 
 # outlook
